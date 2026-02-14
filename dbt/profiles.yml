@@ -1,0 +1,12 @@
+ecommerce_platform:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5433
+      user: gpadmin
+      password: gpadmin
+      dbname: dwh
+      schema: public
+      threads: 4

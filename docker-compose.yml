@@ -1,0 +1,23 @@
+services:
+  greenplum:
+    image: postgres:16
+    platform: linux/amd64
+    container_name: greenplum
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: dwh
+      POSTGRES_USER: gpadmin
+      POSTGRES_PASSWORD: gpadmin
+    volumes:
+      - greenplum_data:/var/lib/postgresql/data
+      - ./sql:/sql
+    restart: unless-stopped
+
+volumes:
+  greenplum_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${DATA_PATH}/greenplum
